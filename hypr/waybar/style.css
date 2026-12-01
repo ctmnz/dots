@@ -1,0 +1,289 @@
+/* ============================================================================
+ * Waybar — OLED Obsidian / Catppuccin Mocha Floating Pill Style
+ * Matches Hyprland Lua theme (Hurmit Nerd Font + Lavender/Sky/Mauve accents)
+ * ============================================================================ */
+
+@define-color oled_bg   rgba(11, 12, 18, 0.86);
+@define-color surface0  rgba(49, 50, 68, 0.85);
+@define-color surface1  rgba(69, 71, 90, 0.90);
+@define-color border    rgba(180, 190, 254, 0.22);
+
+@define-color text      #cdd6f4;
+@define-color subtext0  #a6adc8;
+@define-color lavender  #b4befe;
+@define-color sky       #89dceb;
+@define-color mauve     #cba6f7;
+@define-color blue      #89b4fa;
+@define-color green     #a6e3a1;
+@define-color yellow    #f9e2af;
+@define-color peach     #fab387;
+@define-color red       #f38ba8;
+@define-color crust     #0b0c12;
+
+* {
+    font-family: "Hurmit Nerd Font", "FiraCode Nerd Font", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+tooltip {
+    background: rgba(17, 17, 27, 0.95);
+    border: 1px solid rgba(180, 190, 254, 0.35);
+    border-radius: 12px;
+    color: @text;
+}
+
+tooltip label {
+    color: @text;
+    padding: 4px 6px;
+}
+
+/* Shared floating pill base */
+#custom-launcher,
+#workspaces,
+#submap,
+#clock,
+#window,
+#hardware,
+#wireplumber,
+#backlight,
+#network,
+#bluetooth,
+#power-profiles-daemon,
+#battery,
+#tray,
+#custom-power {
+    background: @oled_bg;
+    border: 1px solid @border;
+    border-radius: 12px;
+    padding: 0 12px;
+    margin: 0 2px;
+    color: @text;
+    transition: all 0.2s ease;
+}
+
+/* NixOS / Launcher button */
+#custom-launcher {
+    color: @sky;
+    font-size: 16px;
+    padding: 0 13px 0 11px;
+}
+
+#custom-launcher:hover {
+    background: @surface0;
+    color: @lavender;
+    border-color: @lavender;
+}
+
+/* Workspaces pill */
+#workspaces {
+    padding: 3px 6px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 0 2px;
+    border-radius: 9px;
+    color: @subtext0;
+    background: transparent;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    background: @surface0;
+    color: @text;
+}
+
+#workspaces button.empty {
+    color: rgba(108, 112, 134, 0.65);
+}
+
+#workspaces button.active {
+    background: linear-gradient(135deg, @lavender, @sky);
+    color: @crust;
+    font-weight: 800;
+    padding: 0 14px;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @crust;
+}
+
+/* Submap badge (e.g. Resize Mode) */
+#submap {
+    background: linear-gradient(135deg, @mauve, @lavender);
+    color: @crust;
+    border-color: @mauve;
+    font-weight: 800;
+}
+
+/* Clock & Active Window */
+#clock {
+    color: @lavender;
+    font-weight: 700;
+    padding: 0 14px;
+}
+
+#clock:hover {
+    border-color: @lavender;
+}
+
+#window {
+    color: @subtext0;
+    font-weight: 500;
+    padding: 0 12px;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Grouped Hardware Stats */
+#hardware {
+    padding: 0 8px;
+}
+
+#cpu,
+#memory,
+#temperature {
+    background: transparent;
+    border: none;
+    padding: 0 6px;
+    margin: 0;
+}
+
+#cpu {
+    color: @sky;
+}
+
+#memory {
+    color: @mauve;
+}
+
+#temperature {
+    color: @peach;
+}
+
+#temperature.critical {
+    color: @red;
+    font-weight: 800;
+}
+
+/* Audio */
+#wireplumber {
+    color: @blue;
+}
+
+#wireplumber.muted {
+    color: @subtext0;
+}
+
+/* Laptop Backlight */
+#backlight {
+    color: @yellow;
+}
+
+/* Network */
+#network {
+    color: @green;
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+/* Bluetooth */
+#bluetooth {
+    color: @blue;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @subtext0;
+}
+
+/* Power Profile */
+#power-profiles-daemon {
+    padding: 0 11px;
+}
+
+#power-profiles-daemon.performance {
+    color: @red;
+}
+
+#power-profiles-daemon.balanced {
+    color: @sky;
+}
+
+#power-profiles-daemon.power-saver {
+    color: @green;
+}
+
+/* Battery */
+#battery {
+    color: @green;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @sky;
+}
+
+#battery.warning:not(.charging) {
+    color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+    background: @red;
+    color: @crust;
+    border-color: @red;
+}
+
+/* Tray */
+#tray {
+    padding: 0 10px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* Hover feedback on interactive status pills */
+#hardware:hover,
+#wireplumber:hover,
+#backlight:hover,
+#network:hover,
+#bluetooth:hover,
+#power-profiles-daemon:hover,
+#battery:hover {
+    background: @surface0;
+    border-color: rgba(180, 190, 254, 0.55);
+}
+
+/* Power button */
+#custom-power {
+    color: @red;
+    font-size: 14px;
+    padding: 0 13px 0 11px;
+}
+
+#custom-power:hover {
+    background: @red;
+    color: @crust;
+    border-color: @red;
+}

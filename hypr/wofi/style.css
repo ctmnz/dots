@@ -1,0 +1,76 @@
+/* ============================================================================
+ * Wofi — OLED Obsidian / Catppuccin Mocha Frosted Glass Style
+ * ============================================================================ */
+
+* {
+    font-family: "Hurmit Nerd Font", "FiraCode Nerd Font", sans-serif;
+    font-size: 13px;
+}
+
+window {
+    margin: 0px;
+    border: 2px solid #b4befe;
+    border-radius: 16px;
+    background-color: rgba(11, 12, 18, 0.90);
+}
+
+#outer-box {
+    margin: 14px;
+    border: none;
+    background-color: transparent;
+}
+
+#input {
+    margin: 0px 0px 12px 0px;
+    padding: 10px 14px;
+    border: 1px solid rgba(180, 190, 254, 0.35);
+    border-radius: 12px;
+    color: #cdd6f4;
+    background-color: rgba(30, 30, 46, 0.85);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#input:focus {
+    border-color: #89dceb;
+    box-shadow: none;
+}
+
+#scroll {
+    margin: 0px;
+    border: none;
+}
+
+#inner-box {
+    margin: 0px;
+    border: none;
+    background-color: transparent;
+}
+
+#entry {
+    padding: 9px 12px;
+    margin: 2px 0px;
+    border-radius: 10px;
+    color: #cdd6f4;
+    background-color: transparent;
+}
+
+#entry:selected {
+    background: linear-gradient(135deg, rgba(180, 190, 254, 0.22), rgba(137, 220, 235, 0.18));
+    border: 1px solid rgba(180, 190, 254, 0.55);
+    outline: none;
+}
+
+#text {
+    margin-left: 8px;
+    color: #cdd6f4;
+}
+
+#text:selected {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+#img {
+    margin-right: 6px;
+}
