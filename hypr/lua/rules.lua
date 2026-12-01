@@ -37,7 +37,7 @@ hl.window_rule({
 -- -----------------------------------------------------------------------------
 hl.window_rule({
     name    = "terminal-glass",
-    match   = { class = "^(kitty|com\\.mitchellh\\.ghostty|dropterm|floating-tui)$" },
+    match   = { class = "^(com\\.mitchellh\\.ghostty|kitty|com\\.hypr\\.dropterm|com\\.hypr\\.floating-tui)$" },
     opacity = "0.93 override 0.85 override",
 })
 
@@ -66,7 +66,7 @@ hl.window_rule({
 -- -----------------------------------------------------------------------------
 hl.window_rule({
     name   = "dropdown-terminal",
-    match  = { class = "^dropterm$" },
+    match  = { class = "^(com\\.hypr\\.dropterm|dropterm)$" },
     float  = true,
     center = true,
     size   = "78% 65%",
@@ -74,7 +74,7 @@ hl.window_rule({
 
 hl.window_rule({
     name   = "floating-tui-popups",
-    match  = { class = "^floating-tui$" },
+    match  = { class = "^(com\\.hypr\\.floating-tui|floating-tui)$" },
     float  = true,
     center = true,
     size   = "960 640",

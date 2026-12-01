@@ -22,9 +22,9 @@ end
 -- -----------------------------------------------------------------------------
 -- Applications & Launchers
 -- -----------------------------------------------------------------------------
-hl.bind(MOD .. " + Q",              hl.dsp.exec_cmd(apps.terminal),     { description = "Open terminal (kitty)" })
-hl.bind(MOD .. " + Return",         hl.dsp.exec_cmd(apps.terminal),     { description = "Open terminal (kitty)" })
-hl.bind(MOD .. " + SHIFT + Return", hl.dsp.exec_cmd(apps.alt_terminal), { description = "Open alt terminal (ghostty)" })
+hl.bind(MOD .. " + Q",              hl.dsp.exec_cmd(apps.terminal),     { description = "Open terminal (ghostty)" })
+hl.bind(MOD .. " + Return",         hl.dsp.exec_cmd(apps.terminal),     { description = "Open terminal (ghostty)" })
+hl.bind(MOD .. " + SHIFT + Return", hl.dsp.exec_cmd(apps.alt_terminal), { description = "Open alt terminal (kitty)" })
 hl.bind(MOD .. " + E",              hl.dsp.exec_cmd(apps.file_manager), { description = "Open file manager (nautilus)" })
 hl.bind(MOD .. " + SHIFT + E",      hl.dsp.exec_cmd(apps.tui_files),    { description = "Open TUI file manager (yazi)" })
 hl.bind(MOD .. " + B",              hl.dsp.exec_cmd(apps.browser),      { description = "Open browser (Chrome)" })
@@ -149,7 +149,7 @@ hl.bind(MOD .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" 
 hl.bind(MOD .. " + grave", function()
     local wins = hl.get_windows({ workspace = "special:terminal" })
     if #wins == 0 then
-        hl.exec_cmd("kitty --class dropterm", { workspace = "special:terminal" })
+        hl.exec_cmd(apps.dropterm, { workspace = "special:terminal" })
         hl.timer(function()
             local special = hl.get_active_special_workspace()
             if not special or special.name ~= "special:terminal" then

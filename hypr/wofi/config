@@ -16,4 +16,4 @@ gtk_dark=true
 hide_scroll=true
 matching=fuzzy
 sort_order=alphabetical
-term=kitty
+term=ghostty

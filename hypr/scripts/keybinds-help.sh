@@ -15,8 +15,8 @@ cat <<'EOF' | wofi \
     --height 520 \
     --cache-file /dev/null \
     --style "$HYPR_DIR/wofi/style.css" >/dev/null || true
-SUPER + Q / Return          Open Terminal (Kitty)
-SUPER + SHIFT + Return      Open Alt Terminal (Ghostty)
+SUPER + Q / Return          Open Terminal (Ghostty)
+SUPER + SHIFT + Return      Open Alt Terminal (Kitty)
 SUPER + Space / R           App Launcher (Wofi)
 SUPER + B                   Open Browser (Google Chrome)
 SUPER + E                   Open File Manager (Nautilus)

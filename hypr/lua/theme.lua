@@ -15,10 +15,11 @@ local HOME = os.getenv("HOME") or "/home/daniel"
 local SCRIPTS = HOME .. "/.config/hypr/scripts"
 
 M.apps = {
-    terminal     = "kitty",
-    alt_terminal = "ghostty",
+    terminal     = "ghostty",
+    alt_terminal = "kitty",
+    dropterm     = "ghostty --gtk-single-instance=false --class=com.hypr.dropterm",
     file_manager = "nautilus",
-    tui_files    = "kitty -e yazi",
+    tui_files    = "ghostty -e yazi",
     browser      = "google-chrome-stable",
     launcher     = SCRIPTS .. "/wofi-launcher.sh",
     powermenu    = SCRIPTS .. "/powermenu.sh",

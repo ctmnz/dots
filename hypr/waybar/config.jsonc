@@ -117,14 +117,14 @@
         "interval": 2,
         "format": " {usage}%",
         "tooltip": true,
-        "on-click": "kitty --class floating-tui -e htop"
+        "on-click": "ghostty --gtk-single-instance=false --class=com.hypr.floating-tui -e htop"
     },
 
     "memory": {
         "interval": 3,
         "format": " {used:0.1f}G",
         "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G ({percentage}%)\nSwap: {swapUsed:0.1f}G / {swapTotal:0.1f}G",
-        "on-click": "kitty --class floating-tui -e htop"
+        "on-click": "ghostty --gtk-single-instance=false --class=com.hypr.floating-tui -e htop"
     },
 
     "temperature": {
@@ -161,7 +161,7 @@
         "format-wifi": "󰖩 {signalStrength}%",
         "format-ethernet": "󰈀 Eth",
         "format-disconnected": "󰖪 Off",
-        "on-click": "kitty --class floating-tui -e nmtui",
+        "on-click": "ghostty --gtk-single-instance=false --class=com.hypr.floating-tui -e nmtui",
         "tooltip-format-wifi": "Wi-Fi: {essid} ({signalStrength}%)\nIP: {ipaddr}/{cidr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}\n(Click to open nmtui)",
         "tooltip-format-ethernet": "Ethernet: {ifname}\nIP: {ipaddr}/{cidr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}\n(Click to open nmtui)",
         "tooltip-format-disconnected": "Disconnected (click to open nmtui)"
@@ -172,7 +172,7 @@
         "format-connected": "󰂱 {num_connections}",
         "format-disabled": "󰂲",
         "format-off": "󰂲",
-        "on-click": "kitty --class floating-tui -e bluetoothctl",
+        "on-click": "ghostty --gtk-single-instance=false --class=com.hypr.floating-tui -e bluetoothctl",
         "tooltip-format": "{controller_alias}\t{controller_address}\n{status}\n(Click for bluetoothctl)",
         "tooltip-format-connected": "{controller_alias}\nConnected ({num_connections}):\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "• {device_alias} ({device_battery_percentage}%)"
