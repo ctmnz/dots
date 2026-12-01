@@ -1,51 +1,33 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
+# Note: flake.nix imports hardware-configuration.nix, laptop-loq.nix,
+# and nixos-hardware modules alongside this file.
 { config, pkgs, ... }:
 
-let
-  unstable = import <nixos-unstable> { };
-in
-
 {
-  imports =
-    [ 
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    ./network-config.nix
+    ./services-config.nix
+    ./virtualization-config.nix
+  ];
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # Nix settings & automatic store maintenance
+  nix = {
+    settings = {
+      experimental-features = [ "nix-command" "flakes" ];
+      auto-optimise-store = true;
+    };
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 14d";
+    };
+  };
 
-  boot.extraModprobeConfig = "options kvm_intel nested=1";
+  nixpkgs.config.allowUnfree = true;
 
-#  boot.kernelPackages = pkgs.linuxPackages_latest;
-#  boot.initrd.kernelModules = ["ntsync"];
-
-  networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Enable networking
- networking.networkmanager = { 
- 	enable = true;
- };
-
-  # networking.bridges.br0.interfaces = [ "wlp8s0" ];
-
-  # Network config for the vms
-
-
-  # Set your time zone.
+  # Time zone & internationalisation
   time.timeZone = "Europe/Sofia";
 
-  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
-
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "bg_BG.UTF-8";
     LC_IDENTIFICATION = "bg_BG.UTF-8";
@@ -58,175 +40,116 @@ in
     LC_TIME = "bg_BG.UTF-8";
   };
 
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-
-  # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us, bg";
-    variant = "";
-  };
-
-  services.xserver.layout = "us, bg";
-  services.xserver.xkbOptions = "grp:win_space_toggle";
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
-  };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
-
-#####################################################################
-#
-#  hardware.graphics = {
-#    enable = true;
-#  };
-#
-#  services.xserver.videoDrivers = ["nvidia"];
-#  hardware.nvidia.modesetting.enable = true;
-#  hardware.nvidia.prime = {
-#    sync.enable = true;
-#    intelBusId = "PCI:0:0:0";
-#    nvidiaBusId = "PCI:1:0:0";
-#  };
-#
-#  hardware.nvidia.powerManagement.enable = true;
-#  hardware.nvidia.powerManagement.finegrained = false;
-#  hardware.nvidia.open = true;
-#  hardware.nvidia.nvidiaSettings = true;
-# Special config to load the latest (535 or 550) driver for the support of the 4070 SUPER
-
-#####################################################################
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.me
-
+  # System programs
   programs = {
-    virt-manager = {
+    firefox.enable = true;
+
+    hyprland = {
       enable = true;
+      withUWSM = true;
+      xwayland.enable = true;
     };
+
+    steam = {
+      enable = true;
+      gamescopeSession.enable = true;
+    };
+    gamemode.enable = true;
+
+    wireshark = {
+      enable = true;
+      package = pkgs.wireshark;
+    };
+
+    git = {
+      enable = true;
+      config = {
+        user.name = "Daniel Stoinov";
+        user.email = "daniel.stoinov@gmail.com";
+        init.defaultBranch = "main";
+      };
+    };
+
     zsh = {
       enable = true;
       autosuggestions.enable = true;
       syntaxHighlighting.enable = true;
       ohMyZsh = {
-          enable = true;
-  	  theme = "robbyrussell";
-	  plugins = [
-	    "terraform"
-	    "sudo"
-	    "ansible"
-	    "git"
-  	  ];
+        enable = true;
+        theme = "robbyrussell";
+        plugins = [
+          "terraform"
+          "sudo"
+          "ansible"
+          "git"
+        ];
       };
       shellAliases = {
         vim = "nvim";
-	ll = "ls -l";
-	k = "kubectl";
-	update = "sudo nixos-rebuild switch";
+        ll = "ls -l";
+        k = "kubectl";
+        update = "sudo nixos-rebuild switch --flake /etc/nixos";
+        update-flake = "sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos";
       };
     };
-    ## add this to make dynamic libraries
+
+    # Dynamic libraries for unpatched prebuilt binaries
     nix-ld = {
       enable = true;
       libraries = with pkgs; [
-      ruff
+        stdenv.cc.cc.lib
+        zlib
       ];
     };
   };
 
-  virtualisation.docker.enable = true;
-  # virtualisation.incus.enable = true;
-
-
-  boot.initrd.systemd.enable = false;
-  virtualisation.xen = {
-    enable = false;
-  };
-
-  virtualisation.libvirtd = {
-  enable = true;
-  qemu = {
-    package = pkgs.qemu_kvm;
-    runAsRoot = true;
-    swtpm.enable = true;
-    ovmf = {
-      enable = true;
-      packages = [(pkgs.OVMF.override {
-        secureBoot = true;
-        tpmSupport = true;
-        }).fd];
-      };
-    };
-  };
-  # virtualisation.qemu.networkingOptions = [ "-netdev tap,id=nd0,ifname=${tap_if_name},script=no,downscript=no,br=${tap_bridge_name}"  "-device virtio-net-pci,netdev=nd0,mac=${tap_macaddress}" ];
-  
-    virtualisation.virtualbox.host.enable = true;
-  # virtualisation.virtualbox.guest.enable = true;
-
-#  virtualisation.virtualbox.guest.draganddrop = true;
-
-  
-
-  users.groups.libvirtd.members = ["wheel" "daniel"];
-
+  # User account
   users.users.daniel = {
     isNormalUser = true;
     description = "Daniel Stoinov";
-    extraGroups = [ "vboxusers" "networkmanager" "wheel" "docker" "libvirtd" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" "wireshark" ];
     shell = pkgs.zsh;
     packages = with pkgs; [
+      # DevOps / Cloud / Kubernetes
       terraform
       go-task
       kubectl
       kind
       vault
       crane
+      ansible
+      kubectx
+      kubebuilder
+      kyverno
+      kubernetes-controller-tools
+
+      # CLI & Shell utilities
       tldr
       bat
       bat-extras.batman
       ripgrep
-      wireshark
-      tcpdump
+      fd
       fzf
+      jq
       lazygit
       yazi
-      ansible
       tmux
-      kubectx
+      zellij
       htop
-      zsh-autosuggestions
-      zsh-autocomplete
-      zsh-syntax-highlighting
-      zsh-powerlevel10k
-      kubebuilder
-      obsidian
+      whois
+      toybox
+      gnused
+      xclip
+      wl-clipboard # Wayland clipboard for Hyprland
+      asciinema
+      espeak-ng
+      man-pages
+      man-pages-posix
+
+      # Security / Networking / Systems / Debugging
+      tcpdump
       openssl
       gnupg
-      qemu
-      qemu_kvm
-      virt-manager
-      virt-viewer
-      nodejs_24
       trace-cmd
       strace
       kernelshark
@@ -234,129 +157,97 @@ in
       bcc
       bpftrace
       sysstat
-      jetbrains.pycharm-community
-      uv
-      openresty
-      kyverno
-      gotools
-      whois
-      toybox
-      fd
+      perf
+      gdb
+      gdb-dashboard
       delve
       gdlv
-      helix
-      xclip
-      brave
-      zellij
+      rizin
+      cutter
+
+      # Development & Languages
+      nodejs_24
+      uv
+      ruff
+      gotools
+      openresty
       sqlite
       mongosh
-      jq
+      helix
+      hugo
+      jetbrains.pycharm
+      opencode
+      godot
+      logisim-evolution
+
+      # AI / Local LLMs (Vulkan-accelerated on RTX 50-series from binary cache;
+      # replace with `(llama-cpp.override { cudaSupport = true; })` if you want native CUDA)
+      llama-cpp-vulkan
+
+      # Apps
+      obsidian
+      mupdf
+      brave
     ];
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
-
-  # Install hyprland
-  programs.hyprland = {
-    enable = true;
-  };
-
+  # Session & Environment variables (Wayland + always-on NVIDIA)
   environment.sessionVariables = {
-  	# If your cursor becomes invidible
-	# WLR_NO_HARDWARE_CURSORS = "1";
-	# Hint electorn apps to use wayland
-	NIXOS_OZONE_WL = "1";
+    NIXOS_OZONE_WL = "1";
+    LIBVA_DRIVER_NAME = "nvidia";
+    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+    # Prevent NVIDIA's default 1 GB shader cache cap from causing game stutter
+    __GL_SHADER_DISK_CACHE = "1";
+    __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+    # Uncomment if needed for Hyprland, but note it can cause crashes in Firefox:
+    # GBM_BACKEND = "nvidia-drm";
   };
 
-  # Allow unfree packages
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-      packageOverrides = pkgs: {
-      unstable = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz") {};
-      };
-    };
-  };      
+  environment.variables.EDITOR = "nvim";
 
-
-  programs.git = {
-    enable = true;
-    config = {
-      user.name = "Daniel Stoinov";
-      user.email = "daniel.stoinov@gmail.com";
-      init.defaultBranch = "main";
-    };
-  };
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
+  # System packages
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
-  #   unstable.neovim
-     neovim
-     git
-     gcc
-     gnumake
-     ghostty
-     zsh
-     vscode
-     google-chrome
-     curl
-     go
-     kubernetes-helm
-     helmfile
-     kitty
-     python3Full
-     stdenv.cc.cc.lib
-     kns
-     nushell
-     k9s
-     skaffold
-     kubespy
-     dive
-     zlib
-     lazydocker
-     hyprland
-     kitty
-     waybar
-     wofi
-     nwg-look
-     kanshi
+    neovim
+    gcc
+    gnumake
+    ghostty
+    kitty
+    vscode
+    google-chrome
+    curl
+    go
+    kubernetes-helm
+    helmfile
+    (python3.withPackages (ps: [ ps.tkinter ]))
+    kns
+    nushell
+    k9s
+    skaffold
+    kubespy
+    dive
+    lazydocker
+    waybar
+    wofi
+    nwg-look
+    kanshi
+    tree-sitter
+    imagemagick
+    stylua
   ];
 
+  # Fonts
+  fonts.packages = with pkgs; [
+    nerd-fonts.fira-code
+    nerd-fonts.droid-sans-mono
+    nerd-fonts.hurmit
+  ];
 
- # fonts.packages = with pkgs; [ nerdfonts ];
- # fonts.packages = [ ... ] ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts)
- fonts.packages = with pkgs; [
-  nerd-fonts.fira-code
-  nerd-fonts.droid-sans-mono
-  nerd-fonts.hurmit
- ];
-
-
-  programs.steam.enable = true;
-  programs.steam.gamescopeSession.enable = true;
-  programs.gamemode.enable = true;
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  # OpenSSH (key-based auth by default for laptop security)
   services.openssh = {
     enable = true;
     ports = [ 22 ];
     settings = {
-      PasswordAuthentication = true;
+      PasswordAuthentication = false;
       AllowUsers = [ "daniel" ];
       UseDns = true;
       X11Forwarding = false;
@@ -364,22 +255,6 @@ in
     };
   };
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  networking.firewall.enable = false;
-  # networking.firewall.trustedInterfaces = [ "incusbr0" ];
-
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.05"; # Did you read the comment?
-
-
-
-
+  # Do NOT change this on an existing installation
+  system.stateVersion = "25.05";
 }
