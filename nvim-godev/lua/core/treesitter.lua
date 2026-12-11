@@ -39,8 +39,10 @@ require("nvim-treesitter.configs").setup({
     additional_vim_regex_highlighting = false,
   },
 
+  -- Use Neovim's built-in filetype indent (e.g. GoIndent); nvim-treesitter's
+  -- legacy `master` indent module breaks on Neovim 0.12 and unclosed Go blocks.
   indent = {
-    enable = true,
+    enable = false,
   },
 
   incremental_selection = {
